@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/species/black-tailed-trainbearer/#taxon", "name": "Lesbia victoriae", "taxonRank": "species", "url": "https://hummingbirds.world/species/black-tailed-trainbearer/", "inLanguage": "en", "alternateName": ["Black-tailed Trainbearer", "Colibrí Colilargo Mayor"], "parentTaxon": {"@type": "Taxon", "name": "Lesbia", "taxonRank": "genus"}, "image": {"@type": "ImageObject", "contentUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Black-tailed_trainbearer_%28Lesbia_victoriae_victoriae%29_male_Cundinamarca.jpg/960px-Black-tailed_trainbearer_%28Lesbia_victoriae_victoriae%29_male_Cundinamarca.jpg", "width": 960, "height": 1440, "creditText": "Charles J. Sharp", "creator": {"@type": "Person", "name": "Charles J. Sharp"}, "license": "https://creativecommons.org/licenses/by-sa/4.0", "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Black-tailed_trainbearer_(Lesbia_victoriae_victoriae)_male_Cundinamarca.jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/"}, {"@type": "ListItem", "position": 2, "name": "All species", "item": "https://hummingbirds.world/species/"}, {"@type": "ListItem", "position": 3, "name": "Lesbiinae", "item": "https://hummingbirds.world/taxonomy/lesbiinae/"}, {"@type": "ListItem", "position": 4, "name": "Lesbiini", "item": "https://hummingbirds.world/taxonomy/lesbiini/"}, {"@type": "ListItem", "position": 5, "name": "Lesbia", "item": "https://hummingbirds.world/taxonomy/lesbia/"}, {"@type": "ListItem", "position": 6, "name": "Black-tailed Trainbearer", "item": "https://hummingbirds.world/species/black-tailed-trainbearer/"}]}]}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <p class="sci"><i>Lesbia victoriae</i> <span>(Bourcier &amp; Mulsant, 1846)</span></p>
 <p class="alt">Spanish: Colibrí Colilargo Mayor</p>
 <p class="lede">The Black-tailed Trainbearer (<i>Lesbia victoriae</i>) is a hummingbird of the genus <i>Lesbia</i>, in the subfamily <i>Lesbiinae</i> (coquettes and brilliants), tribe <i>Lesbiini</i> (coquettes). It weighs about 5.0 g and its bill is 18.6 mm long. It lives in 3 countries: Ecuador, Colombia and Peru. Its IUCN Red List status is Least concern, with a decreasing population.</p>
-<p class="actions"><a class="btn" href="../../?species=blttra1">See it in the explorer</a> <a href="https://ebird.org/species/blttra1" target="_blank" rel="noopener">eBird page ↗</a></p>
+<p class="actions"><a class="btn" href="../../?species=blttra1">See it in the explorer</a> <button type="button" class="share" data-url="https://hummingbirds.world/species/black-tailed-trainbearer/" data-title="Black-tailed Trainbearer" data-done="Link copied ✓">Share</button> <a href="https://ebird.org/species/blttra1" target="_blank" rel="noopener">eBird page ↗</a></p>
 
 <h2>At a glance</h2>
 <dl class="facts"><dt>Weight</dt><dd>5.0 g, about 5 paperclips</dd><dt>Bill</dt><dd>18.6 mm</dd><dt>Lives in</dt><dd>Shrubland</dd><dt>Moves</dt><dd>Stays put all year</dd><dt>Red List status</dt><dd><span class="status" style="--st:#60c659">Least concern</span>, decreasing</dd></dl>
@@ -61,6 +61,21 @@
 <p>A personal, non-commercial project by Lia Guttman. Full data sources and photo credits are listed under About &amp; credits in the explorer.</p>
 <p>Contact: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/species/giant-hummingbird/#taxon", "name": "Patagona gigas", "taxonRank": "species", "url": "https://hummingbirds.world/species/giant-hummingbird/", "inLanguage": "en", "alternateName": ["Giant Hummingbird", "Colibrí Gigante"], "parentTaxon": {"@type": "Taxon", "name": "Patagona", "taxonRank": "genus"}, "image": {"@type": "ImageObject", "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Patagona_gigas.jpg/960px-Patagona_gigas.jpg", "width": 960, "height": 591, "creditText": "Arturo Nahum", "creator": {"@type": "Person", "name": "Arturo Nahum"}, "license": "https://creativecommons.org/licenses/by-sa/2.5", "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Patagona_gigas.jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/"}, {"@type": "ListItem", "position": 2, "name": "All species", "item": "https://hummingbirds.world/species/"}, {"@type": "ListItem", "position": 3, "name": "Patagoninae", "item": "https://hummingbirds.world/taxonomy/patagoninae/"}, {"@type": "ListItem", "position": 4, "name": "Giant Hummingbird", "item": "https://hummingbirds.world/species/giant-hummingbird/"}]}]}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <p class="sci"><i>Patagona gigas</i> <span>(Vieillot, 1824)</span></p>
 <p class="alt">Spanish: Colibrí Gigante</p>
 <p class="lede">The Giant Hummingbird (<i>Patagona gigas</i>) is a hummingbird of the genus <i>Patagona</i>, in the subfamily <i>Patagoninae</i> (Patagona). It weighs about 20.2 g and its bill is 45.2 mm long. It lives in 6 countries: Chile, Peru, Ecuador, Bolivia, Argentina and Colombia. Its IUCN Red List status is Least concern, with a stable population.</p>
-<p class="actions"><a class="btn" href="../../?species=giahum1">See it in the explorer</a> <a href="https://ebird.org/species/giahum1" target="_blank" rel="noopener">eBird page ↗</a></p>
+<p class="actions"><a class="btn" href="../../?species=giahum1">See it in the explorer</a> <button type="button" class="share" data-url="https://hummingbirds.world/species/giant-hummingbird/" data-title="Giant Hummingbird" data-done="Link copied ✓">Share</button> <a href="https://ebird.org/species/giahum1" target="_blank" rel="noopener">eBird page ↗</a></p>
 
 <h2>At a glance</h2>
 <dl class="facts"><dt>Weight</dt><dd>20.2 g, about 20 paperclips</dd><dt>Bill</dt><dd>45.2 mm</dd><dt>Lives in</dt><dd>Shrubland</dd><dt>Moves</dt><dd>Some populations migrate</dd><dt>Red List status</dt><dd><span class="status" style="--st:#60c659">Least concern</span>, stable</dd></dl>
@@ -61,6 +61,21 @@
 <p>A personal, non-commercial project by Lia Guttman. Full data sources and photo credits are listed under About &amp; credits in the explorer.</p>
 <p>Contact: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

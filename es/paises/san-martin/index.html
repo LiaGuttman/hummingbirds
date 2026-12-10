@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://hummingbirds.world/es/paises/san-martin/", "url": "https://hummingbirds.world/es/paises/san-martin/", "name": "Colibríes de San Martín: las 3 especies con fotos", "inLanguage": "es", "about": {"@type": "Country", "name": "San Martín"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/es/"}, {"@type": "ListItem", "position": 2, "name": "Por país", "item": "https://hummingbirds.world/es/paises/"}, {"@type": "ListItem", "position": 3, "name": "San Martín", "item": "https://hummingbirds.world/es/paises/san-martin/"}]}]}</script>
 </head>
 <body>
@@ -35,7 +35,7 @@
 <h1>Colibríes de San Martín</h1>
 <p class="lede">3 de las 363 especies de colibrí del mundo viven en San Martín o lo visitan, entre ellas el Colibrí Crestado y el Colibrí Caribeño Gorjiverde.</p>
 <div class="tiles"><div class="tile"><b>3</b><span>especies</span><small>lugar 35.º de 55 países y territorios</small></div><div class="tile"><b>0</b><span>solo viven aquí</span></div><div class="tile"><b>0</b><span>amenazadas</span><small>Vulnerable o peor</small></div><div class="tile"><b>0</b><span>solo de visita</span><small>visitantes de invierno o de paso</small></div></div>
-<p class="actions"><a class="btn" href="../../../es/?country=MF">Ver San Martín en el explorador</a></p>
+<p class="actions"><a class="btn" href="../../../es/?country=MF">Ver San Martín en el explorador</a> <button type="button" class="share" data-url="https://hummingbirds.world/es/paises/san-martin/" data-title="Colibríes de San Martín: las 3 especies con fotos" data-done="Enlace copiado ✓">Compartir</button></p>
 
 <h2>Qué colibríes</h2>
 <p>Cuántas especies de cada grupo viven en San Martín, del total de especies del grupo. El largo de la barra muestra el tamaño del grupo en el mundo.</p>
@@ -70,6 +70,21 @@
 <p>Un proyecto personal y sin fines comerciales de Lia Guttman. Las fuentes de datos y los créditos de las fotos completos están en «Acerca del sitio», en el explorador.</p>
 <p>Contacto: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

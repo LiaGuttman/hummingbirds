@@ -16,7 +16,7 @@ from collections import Counter
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from build_species_pages import (APP, SITE, STATUS_COLOR, FAINT, L_EN, L_ES, e, slug, thumb, species,
-                                 photo_list, head, header, foot, write, paged, fit, bird_tile)
+                                 photo_list, head, header, foot, write, paged, fit, bird_tile, share_button)
 
 # Groups in taxonomic order: the subfamily, or its tribe where it has tribes. Colors as in the explorer.
 GROUPS = [("Florisuginae", "#ff6a3d"), ("Phaethornithinae", "#c49d5f"), ("Polytminae", "#2fe0a0"),
@@ -269,7 +269,7 @@ def country_page(iso, L):
 <h1>{L.t(f'Hummingbirds of {e(cname)}', f'Colibríes de {e(cname)}')}</h1>
 <p class="lede">{lede}</p>
 <div class="tiles">{tiles_html}</div>
-<p class="actions"><a class="btn" href="{explorer}">{L.t(f'See {e(cname)} in the explorer', f'Ver {e(cname)} en el explorador')}</a></p>
+<p class="actions"><a class="btn" href="{explorer}">{L.t(f'See {e(cname)} in the explorer', f'Ver {e(cname)} en el explorador')}</a> {share_button(L, url, title)}</p>
 
 <h2>{L.t('Which hummingbirds', 'Qué colibríes')}</h2>
 <p>{L.t(f'How many species of each group live in {e(cname)}, out of all the species in that group. Bar length shows the group’s size worldwide.', f'Cuántas especies de cada grupo viven en {e(cname)}, del total de especies del grupo. El largo de la barra muestra el tamaño del grupo en el mundo.')}</p>

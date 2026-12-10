@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/species/juan-fernandez-firecrown/#taxon", "name": "Sephanoides fernandensis", "taxonRank": "species", "url": "https://hummingbirds.world/species/juan-fernandez-firecrown/", "inLanguage": "en", "alternateName": ["Juan Fernandez Firecrown", "Colibrí de las Juan Fernández"], "parentTaxon": {"@type": "Taxon", "name": "Sephanoides", "taxonRank": "genus"}, "image": {"@type": "ImageObject", "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Sephanoides_fernandensis_hembra.jpg/960px-Sephanoides_fernandensis_hembra.jpg", "width": 960, "height": 1441, "creditText": "Arthur Grosset", "creator": {"@type": "Person", "name": "Arthur Grosset"}, "license": "https://creativecommons.org/licenses/by-sa/3.0", "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Sephanoides_fernandensis_hembra.jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/"}, {"@type": "ListItem", "position": 2, "name": "All species", "item": "https://hummingbirds.world/species/"}, {"@type": "ListItem", "position": 3, "name": "Lesbiinae", "item": "https://hummingbirds.world/taxonomy/lesbiinae/"}, {"@type": "ListItem", "position": 4, "name": "Lesbiini", "item": "https://hummingbirds.world/taxonomy/lesbiini/"}, {"@type": "ListItem", "position": 5, "name": "Sephanoides", "item": "https://hummingbirds.world/taxonomy/sephanoides/"}, {"@type": "ListItem", "position": 6, "name": "Juan Fernandez Firecrown", "item": "https://hummingbirds.world/species/juan-fernandez-firecrown/"}]}]}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <p class="sci"><i>Sephanoides fernandensis</i> <span>(King, PP, 1831)</span></p>
 <p class="alt">Spanish: Colibrí de las Juan Fernández</p>
 <p class="lede">The Juan Fernandez Firecrown (<i>Sephanoides fernandensis</i>) is a hummingbird of the genus <i>Sephanoides</i>, in the subfamily <i>Lesbiinae</i> (coquettes and brilliants), tribe <i>Lesbiini</i> (coquettes). It weighs about 8.7 g and its bill is 22.6 mm long. It is endemic to Chile: it is found nowhere else. Its IUCN Red List status is Critically endangered, with a decreasing population.</p>
-<p class="actions"><a class="btn" href="../../?species=juffir1">See it in the explorer</a> <a href="https://ebird.org/species/juffir1" target="_blank" rel="noopener">eBird page ↗</a></p>
+<p class="actions"><a class="btn" href="../../?species=juffir1">See it in the explorer</a> <button type="button" class="share" data-url="https://hummingbirds.world/species/juan-fernandez-firecrown/" data-title="Juan Fernandez Firecrown" data-done="Link copied ✓">Share</button> <a href="https://ebird.org/species/juffir1" target="_blank" rel="noopener">eBird page ↗</a></p>
 
 <h2>At a glance</h2>
 <dl class="facts"><dt>Weight</dt><dd>8.7 g, about 9 paperclips</dd><dt>Bill</dt><dd>22.6 mm</dd><dt>Lives in</dt><dd>Forest</dd><dt>Moves</dt><dd>Stays put all year</dd><dt>Red List status</dt><dd><span class="status" style="--st:#ff4a2e">Critically endangered</span>, decreasing</dd><dt>Endemic</dt><dd>Found only in Chile</dd></dl>
@@ -61,6 +61,21 @@
 <p>A personal, non-commercial project by Lia Guttman. Full data sources and photo credits are listed under About &amp; credits in the explorer.</p>
 <p>Contact: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

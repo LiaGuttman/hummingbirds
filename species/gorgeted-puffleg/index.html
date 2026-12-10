@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/species/gorgeted-puffleg/#taxon", "name": "Eriocnemis isabellae", "taxonRank": "species", "url": "https://hummingbirds.world/species/gorgeted-puffleg/", "inLanguage": "en", "alternateName": ["Gorgeted Puffleg", "Calzadito del Pinche"], "parentTaxon": {"@type": "Taxon", "name": "Eriocnemis", "taxonRank": "genus"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/"}, {"@type": "ListItem", "position": 2, "name": "All species", "item": "https://hummingbirds.world/species/"}, {"@type": "ListItem", "position": 3, "name": "Lesbiinae", "item": "https://hummingbirds.world/taxonomy/lesbiinae/"}, {"@type": "ListItem", "position": 4, "name": "Heliantheini", "item": "https://hummingbirds.world/taxonomy/heliantheini/"}, {"@type": "ListItem", "position": 5, "name": "Eriocnemis", "item": "https://hummingbirds.world/taxonomy/eriocnemis/"}, {"@type": "ListItem", "position": 6, "name": "Gorgeted Puffleg", "item": "https://hummingbirds.world/species/gorgeted-puffleg/"}]}]}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <p class="sci"><i>Eriocnemis isabellae</i> <span>Cortés-Diago, Ortega, Mazariegos-Hurtado &amp; Weller, 2007</span></p>
 <p class="alt">Spanish: Calzadito del Pinche</p>
 <p class="lede">The Gorgeted Puffleg (<i>Eriocnemis isabellae</i>) is a hummingbird of the genus <i>Eriocnemis</i>, in the subfamily <i>Lesbiinae</i> (coquettes and brilliants), tribe <i>Heliantheini</i> (brilliants). It weighs about 4.5 g and its bill is 19.4 mm long. It is endemic to Colombia: it is found nowhere else. Its IUCN Red List status is Critically endangered, with a decreasing population.</p>
-<p class="actions"><a class="btn" href="../../?species=gorpuf1">See it in the explorer</a> <a href="https://ebird.org/species/gorpuf1" target="_blank" rel="noopener">eBird page ↗</a></p>
+<p class="actions"><a class="btn" href="../../?species=gorpuf1">See it in the explorer</a> <button type="button" class="share" data-url="https://hummingbirds.world/species/gorgeted-puffleg/" data-title="Gorgeted Puffleg" data-done="Link copied ✓">Share</button> <a href="https://ebird.org/species/gorpuf1" target="_blank" rel="noopener">eBird page ↗</a></p>
 
 <h2>At a glance</h2>
 <dl class="facts"><dt>Weight</dt><dd>4.5 g, about 4 paperclips</dd><dt>Bill</dt><dd>19.4 mm</dd><dt>Lives in</dt><dd>Forest</dd><dt>Moves</dt><dd>Stays put all year</dd><dt>Red List status</dt><dd><span class="status" style="--st:#ff4a2e">Critically endangered</span>, decreasing</dd><dt>Endemic</dt><dd>Found only in Colombia</dd></dl>
@@ -61,6 +61,21 @@
 <p>A personal, non-commercial project by Lia Guttman. Full data sources and photo credits are listed under About &amp; credits in the explorer.</p>
 <p>Contact: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

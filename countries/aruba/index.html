@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://hummingbirds.world/countries/aruba/", "url": "https://hummingbirds.world/countries/aruba/", "name": "Hummingbirds of Aruba: all 2 species, with photos", "inLanguage": "en", "about": {"@type": "Country", "name": "Aruba"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/"}, {"@type": "ListItem", "position": 2, "name": "By country", "item": "https://hummingbirds.world/countries/"}, {"@type": "ListItem", "position": 3, "name": "Aruba", "item": "https://hummingbirds.world/countries/aruba/"}]}]}</script>
 </head>
 <body>
@@ -34,7 +34,7 @@
 <h1>Hummingbirds of Aruba</h1>
 <p class="lede">2 of the world's 363 hummingbird species live in or visit Aruba: the Blue-tailed Emerald and the Ruby-topaz Hummingbird.</p>
 <div class="tiles"><div class="tile"><b>2</b><span>species</span><small>47th of 55 countries and territories</small></div><div class="tile"><b>0</b><span>found only here</span></div><div class="tile"><b>0</b><span>threatened</span><small>Vulnerable or worse</small></div><div class="tile"><b>0</b><span>only visit</span><small>winter visitors or passing migrants</small></div></div>
-<p class="actions"><a class="btn" href="../../?country=AW">See Aruba in the explorer</a></p>
+<p class="actions"><a class="btn" href="../../?country=AW">See Aruba in the explorer</a> <button type="button" class="share" data-url="https://hummingbirds.world/countries/aruba/" data-title="Hummingbirds of Aruba: all 2 species, with photos" data-done="Link copied ✓">Share</button></p>
 
 <h2>Which hummingbirds</h2>
 <p>How many species of each group live in Aruba, out of all the species in that group. Bar length shows the group’s size worldwide.</p>
@@ -69,6 +69,21 @@
 <p>A personal, non-commercial project by Lia Guttman. Full data sources and photo credits are listed under About &amp; credits in the explorer.</p>
 <p>Contact: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

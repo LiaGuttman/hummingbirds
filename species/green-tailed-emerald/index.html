@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/species/green-tailed-emerald/#taxon", "name": "Chlorostilbon alice", "taxonRank": "species", "url": "https://hummingbirds.world/species/green-tailed-emerald/", "inLanguage": "en", "alternateName": ["Green-tailed Emerald", "Esmeralda Coliverde"], "parentTaxon": {"@type": "Taxon", "name": "Chlorostilbon", "taxonRank": "genus"}, "image": {"@type": "ImageObject", "contentUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Chlorostilbon_alice_Green-tailed_emerald%3B_Aragua%2C_Venezuela.jpg/960px-Chlorostilbon_alice_Green-tailed_emerald%3B_Aragua%2C_Venezuela.jpg", "width": 960, "height": 934, "creditText": "Aitor", "creator": {"@type": "Person", "name": "Aitor"}, "license": "https://creativecommons.org/licenses/by/4.0", "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Chlorostilbon_alice_Green-tailed_emerald;_Aragua,_Venezuela.jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/"}, {"@type": "ListItem", "position": 2, "name": "All species", "item": "https://hummingbirds.world/species/"}, {"@type": "ListItem", "position": 3, "name": "Trochilinae", "item": "https://hummingbirds.world/taxonomy/trochilinae/"}, {"@type": "ListItem", "position": 4, "name": "Trochilini", "item": "https://hummingbirds.world/taxonomy/trochilini/"}, {"@type": "ListItem", "position": 5, "name": "Chlorostilbon", "item": "https://hummingbirds.world/taxonomy/chlorostilbon/"}, {"@type": "ListItem", "position": 6, "name": "Green-tailed Emerald", "item": "https://hummingbirds.world/species/green-tailed-emerald/"}]}]}</script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <p class="sci"><i>Chlorostilbon alice</i> <span>(Bourcier &amp; Mulsant, 1848)</span></p>
 <p class="alt">Spanish: Esmeralda Coliverde</p>
 <p class="lede">The Green-tailed Emerald (<i>Chlorostilbon alice</i>) is a hummingbird of the genus <i>Chlorostilbon</i>, in the subfamily <i>Trochilinae</i> (mountain gems, bees and emeralds), tribe <i>Trochilini</i> (emeralds). It weighs about 3.5 g and its bill is 15.2 mm long. It is endemic to Venezuela: it is found nowhere else. Its IUCN Red List status is Least concern, with a stable population.</p>
-<p class="actions"><a class="btn" href="../../?species=grteme1">See it in the explorer</a> <a href="https://ebird.org/species/grteme1" target="_blank" rel="noopener">eBird page ↗</a></p>
+<p class="actions"><a class="btn" href="../../?species=grteme1">See it in the explorer</a> <button type="button" class="share" data-url="https://hummingbirds.world/species/green-tailed-emerald/" data-title="Green-tailed Emerald" data-done="Link copied ✓">Share</button> <a href="https://ebird.org/species/grteme1" target="_blank" rel="noopener">eBird page ↗</a></p>
 
 <h2>At a glance</h2>
 <dl class="facts"><dt>Weight</dt><dd>3.5 g, about 4 paperclips</dd><dt>Bill</dt><dd>15.2 mm</dd><dt>Lives in</dt><dd>Forest</dd><dt>Moves</dt><dd>Some populations migrate</dd><dt>Red List status</dt><dd><span class="status" style="--st:#60c659">Least concern</span>, stable</dd><dt>Endemic</dt><dd>Found only in Venezuela</dd></dl>
@@ -60,6 +60,21 @@
 <p>A personal, non-commercial project by Lia Guttman. Full data sources and photo credits are listed under About &amp; credits in the explorer.</p>
 <p>Contact: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/es/especies/ermitano-barbudo-colibandeado/#taxon", "name": "Threnetes ruckeri", "taxonRank": "species", "url": "https://hummingbirds.world/es/especies/ermitano-barbudo-colibandeado/", "inLanguage": "es", "alternateName": ["Ermitaño Barbudo Colibandeado", "Band-tailed Barbthroat"], "parentTaxon": {"@type": "Taxon", "name": "Threnetes", "taxonRank": "genus"}, "image": {"@type": "ImageObject", "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Band-tailed_Barbthroat_%28Threnetes_ruckeri%29.jpg/960px-Band-tailed_Barbthroat_%28Threnetes_ruckeri%29.jpg", "width": 960, "height": 1266, "creditText": "Michael Woodruff from Spokane, Washington, USA", "creator": {"@type": "Person", "name": "Michael Woodruff from Spokane, Washington, USA"}, "license": "https://creativecommons.org/licenses/by-sa/2.0", "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Band-tailed_Barbthroat_(Threnetes_ruckeri).jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/es/"}, {"@type": "ListItem", "position": 2, "name": "Todas las especies", "item": "https://hummingbirds.world/es/especies/"}, {"@type": "ListItem", "position": 3, "name": "Phaethornithinae", "item": "https://hummingbirds.world/es/taxonomia/phaethornithinae/"}, {"@type": "ListItem", "position": 4, "name": "Threnetes", "item": "https://hummingbirds.world/es/taxonomia/threnetes/"}, {"@type": "ListItem", "position": 5, "name": "Ermitaño Barbudo Colibandeado", "item": "https://hummingbirds.world/es/especies/ermitano-barbudo-colibandeado/"}]}]}</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
 <p class="sci"><i>Threnetes ruckeri</i> <span>(Bourcier, 1847)</span></p>
 <p class="alt">Inglés: Band-tailed Barbthroat</p>
 <p class="lede">El Ermitaño Barbudo Colibandeado (<i>Threnetes ruckeri</i>) es un colibrí del género <i>Threnetes</i>, de la subfamilia <i>Phaethornithinae</i> (ermitaños). Pesa alrededor de 5.2 g y su pico mide 33.4 mm. Vive en 9 países, entre ellos Costa Rica, Panamá, Colombia, Ecuador y Honduras. Su estado en la Lista Roja de la UICN es Preocupación menor, con una población en disminución.</p>
-<p class="actions"><a class="btn" href="../../../es/?species=batbar1">Verlo en el explorador</a> <a href="https://ebird.org/species/batbar1?siteLanguage=es_MX" target="_blank" rel="noopener">Página en eBird ↗</a></p>
+<p class="actions"><a class="btn" href="../../../es/?species=batbar1">Verlo en el explorador</a> <button type="button" class="share" data-url="https://hummingbirds.world/es/especies/ermitano-barbudo-colibandeado/" data-title="Ermitaño Barbudo Colibandeado" data-done="Enlace copiado ✓">Compartir</button> <a href="https://ebird.org/species/batbar1?siteLanguage=es_MX" target="_blank" rel="noopener">Página en eBird ↗</a></p>
 
 <h2>De un vistazo</h2>
 <dl class="facts"><dt>Peso</dt><dd>5.2 g, más o menos 5 clips</dd><dt>Pico</dt><dd>33.4 mm</dd><dt>Vive en</dt><dd>Bosque</dd><dt>Movimientos</dt><dd>Se queda en su zona todo el año</dd><dt>Lista Roja</dt><dd><span class="status" style="--st:#60c659">Preocupación menor</span>, en disminución</dd></dl>
@@ -61,6 +61,21 @@
 <p>Un proyecto personal y sin fines comerciales de Lia Guttman. Las fuentes de datos y los créditos de las fotos completos están en «Acerca del sitio», en el explorador.</p>
 <p>Contacto: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

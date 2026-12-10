@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/es/especies/colibri-corona-azul/#taxon", "name": "Saucerottia cyanocephala", "taxonRank": "species", "url": "https://hummingbirds.world/es/especies/colibri-corona-azul/", "inLanguage": "es", "alternateName": ["Colibrí Corona Azul", "Azure-crowned Hummingbird"], "parentTaxon": {"@type": "Taxon", "name": "Saucerottia", "taxonRank": "genus"}, "image": {"@type": "ImageObject", "contentUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Amazilia_cyanocephala.jpg/960px-Amazilia_cyanocephala.jpg", "width": 960, "height": 640, "creditText": "Dominic Sherony", "creator": {"@type": "Person", "name": "Dominic Sherony"}, "license": "https://creativecommons.org/licenses/by-sa/2.0", "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Amazilia_cyanocephala.jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/es/"}, {"@type": "ListItem", "position": 2, "name": "Todas las especies", "item": "https://hummingbirds.world/es/especies/"}, {"@type": "ListItem", "position": 3, "name": "Trochilinae", "item": "https://hummingbirds.world/es/taxonomia/trochilinae/"}, {"@type": "ListItem", "position": 4, "name": "Trochilini", "item": "https://hummingbirds.world/es/taxonomia/trochilini/"}, {"@type": "ListItem", "position": 5, "name": "Saucerottia", "item": "https://hummingbirds.world/es/taxonomia/saucerottia/"}, {"@type": "ListItem", "position": 6, "name": "Colibrí Corona Azul", "item": "https://hummingbirds.world/es/especies/colibri-corona-azul/"}]}]}</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
 <p class="sci"><i>Saucerottia cyanocephala</i> <span>(Lesson, RP, 1830)</span></p>
 <p class="alt">Inglés: Azure-crowned Hummingbird</p>
 <p class="lede">El Colibrí Corona Azul (<i>Saucerottia cyanocephala</i>) es un colibrí del género <i>Saucerottia</i>, de la subfamilia <i>Trochilinae</i> (mountain gems, abejas y esmeraldas), tribu <i>Trochilini</i> (esmeraldas). Pesa alrededor de 5.1 g y su pico mide 22.8 mm. Vive en 6 países: Guatemala, México, Honduras, Belice, Nicaragua y El Salvador. Su estado en la Lista Roja de la UICN es Preocupación menor, con una población en disminución.</p>
-<p class="actions"><a class="btn" href="../../../es/?species=azchum1">Verlo en el explorador</a> <a href="https://ebird.org/species/azchum1?siteLanguage=es_MX" target="_blank" rel="noopener">Página en eBird ↗</a></p>
+<p class="actions"><a class="btn" href="../../../es/?species=azchum1">Verlo en el explorador</a> <button type="button" class="share" data-url="https://hummingbirds.world/es/especies/colibri-corona-azul/" data-title="Colibrí Corona Azul" data-done="Enlace copiado ✓">Compartir</button> <a href="https://ebird.org/species/azchum1?siteLanguage=es_MX" target="_blank" rel="noopener">Página en eBird ↗</a></p>
 
 <h2>De un vistazo</h2>
 <dl class="facts"><dt>Peso</dt><dd>5.1 g, más o menos 5 clips</dd><dt>Pico</dt><dd>22.8 mm</dd><dt>Vive en</dt><dd>Bosque</dd><dt>Movimientos</dt><dd>Se queda en su zona todo el año</dd><dt>Lista Roja</dt><dd><span class="status" style="--st:#60c659">Preocupación menor</span>, en disminución</dd></dl>
@@ -61,6 +61,21 @@
 <p>Un proyecto personal y sin fines comerciales de Lia Guttman. Las fuentes de datos y los créditos de las fotos completos están en «Acerca del sitio», en el explorador.</p>
 <p>Contacto: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/es/especies/colibri-colibronce/#taxon", "name": "Polyonymus caroli", "taxonRank": "species", "url": "https://hummingbirds.world/es/especies/colibri-colibronce/", "inLanguage": "es", "alternateName": ["Colibrí Colibronce", "Bronze-tailed Comet"], "parentTaxon": {"@type": "Taxon", "name": "Polyonymus", "taxonRank": "genus"}, "image": {"@type": "ImageObject", "contentUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Polyonymus_caroli_105838322.jpg/960px-Polyonymus_caroli_105838322.jpg", "width": 960, "height": 640, "creditText": "thibaudaronson", "creator": {"@type": "Person", "name": "thibaudaronson"}, "license": "https://creativecommons.org/licenses/by-sa/4.0", "acquireLicensePage": "https://commons.wikimedia.org/wiki/File:Polyonymus_caroli_105838322.jpg"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/es/"}, {"@type": "ListItem", "position": 2, "name": "Todas las especies", "item": "https://hummingbirds.world/es/especies/"}, {"@type": "ListItem", "position": 3, "name": "Lesbiinae", "item": "https://hummingbirds.world/es/taxonomia/lesbiinae/"}, {"@type": "ListItem", "position": 4, "name": "Lesbiini", "item": "https://hummingbirds.world/es/taxonomia/lesbiini/"}, {"@type": "ListItem", "position": 5, "name": "Colibrí Colibronce", "item": "https://hummingbirds.world/es/especies/colibri-colibronce/"}]}]}</script>
 </head>
 <body>
@@ -37,7 +37,7 @@
 <p class="sci"><i>Polyonymus caroli</i> <span>(Bourcier, 1847)</span></p>
 <p class="alt">Inglés: Bronze-tailed Comet</p>
 <p class="lede">El Colibrí Colibronce (<i>Polyonymus caroli</i>) es un colibrí del género <i>Polyonymus</i>, de la subfamilia <i>Lesbiinae</i> (coquetas y brillantes), tribu <i>Lesbiini</i> (coquetas). Pesa alrededor de 4.8 g y su pico mide 23.2 mm. Es una especie endémica de Perú: no vive en ningún otro lugar. Su estado en la Lista Roja de la UICN es Preocupación menor, con una población estable.</p>
-<p class="actions"><a class="btn" href="../../../es/?species=brtcom1">Verlo en el explorador</a> <a href="https://ebird.org/species/brtcom1?siteLanguage=es_MX" target="_blank" rel="noopener">Página en eBird ↗</a></p>
+<p class="actions"><a class="btn" href="../../../es/?species=brtcom1">Verlo en el explorador</a> <button type="button" class="share" data-url="https://hummingbirds.world/es/especies/colibri-colibronce/" data-title="Colibrí Colibronce" data-done="Enlace copiado ✓">Compartir</button> <a href="https://ebird.org/species/brtcom1?siteLanguage=es_MX" target="_blank" rel="noopener">Página en eBird ↗</a></p>
 
 <h2>De un vistazo</h2>
 <dl class="facts"><dt>Peso</dt><dd>4.8 g, más o menos 5 clips</dd><dt>Pico</dt><dd>23.2 mm</dd><dt>Vive en</dt><dd>Matorral</dd><dt>Movimientos</dt><dd>Se queda en su zona todo el año</dd><dt>Lista Roja</dt><dd><span class="status" style="--st:#60c659">Preocupación menor</span>, estable</dd><dt>Endémico</dt><dd>Solo vive en Perú</dd></dl>
@@ -61,6 +61,21 @@
 <p>Un proyecto personal y sin fines comerciales de Lia Guttman. Las fuentes de datos y los créditos de las fotos completos están en «Acerca del sitio», en el explorador.</p>
 <p>Contacto: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

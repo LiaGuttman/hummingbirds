@@ -22,7 +22,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parent.parent  # the website repo (this folder's parent)
 SITE = "https://hummingbirds.world"
 CONTACT = "lia@hummingbirds.world"
-VERSION = "2026-11-12b"   # bump when species.css changes, so browsers fetch the new file
+VERSION = "2026-12-10a"   # bump when species.css changes, so browsers fetch the new file
 
 STATUS_COLOR = {"LC": "#60c659", "NT": "#cce226", "VU": "#f9e814", "EN": "#fc7f3f", "CR": "#ff4a2e",
                 "EX": "#8a93a8", "DD": "#c9cfdc", "NE": "#c9cfdc"}
@@ -374,6 +374,29 @@ def header(L, root, other_href):
 """
 
 
+def share_button(L, url, title):
+    """A Share button: the phone's share menu where there is one, otherwise it copies the page's address."""
+    return (f'<button type="button" class="share" data-url="{e(url)}" data-title="{e(title)}" '
+            f'data-done="{L.t("Link copied ✓", "Enlace copiado ✓")}">{L.t("Share", "Compartir")}</button>')
+
+
+SHARE_JS = """<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>"""
+
+
 def foot(L, root):
     return f"""<footer class="site">
 <p><a href="{root}{L.t('', 'es/')}">Hummingbirds World</a> · <a href="{root}{L.dir}/">{L.t(f'All {len(species)} species', f'Las {len(species)} especies')}</a> · <a href="{root}{L.cdir}/">{L.t('By country', 'Por país')}</a> · <a href="{root}{L.cdir}/#ranking">{L.t('Which country has the most?', '¿Qué país tiene más?')}</a></p>
@@ -381,6 +404,7 @@ def foot(L, root):
         'Un proyecto personal y sin fines comerciales de Lia Guttman. Las fuentes de datos y los créditos de las fotos completos están en «Acerca del sitio», en el explorador.')}</p>
 <p>{L.t('Contact', 'Contacto')}: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </footer>
+{SHARE_JS}
 {ANALYTICS}
 </body>
 </html>
@@ -492,7 +516,7 @@ def species_page(s, L):
 <p class="sci"><i>{e(s['sci'])}</i> <span>{e(s['authority'])}</span></p>
 <p class="alt">{" · ".join(n for n in names if n)}</p>
 <p class="lede">{summary(s, L)}</p>
-<p class="actions"><a class="btn" href="{explorer}">{L.t('See it in the explorer', 'Verlo en el explorador')}</a> <a href="{ebird}" target="_blank" rel="noopener">{L.t('eBird page', 'Página en eBird')} ↗</a></p>
+<p class="actions"><a class="btn" href="{explorer}">{L.t('See it in the explorer', 'Verlo en el explorador')}</a> {share_button(L, url, name)} <a href="{ebird}" target="_blank" rel="noopener">{L.t('eBird page', 'Página en eBird')} ↗</a></p>
 
 <h2>{L.t('At a glance', 'De un vistazo')}</h2>
 <dl class="facts">{facts_html}</dl>

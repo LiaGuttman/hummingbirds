@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../../../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../../species.css?v=2026-11-12b">
+<link rel="stylesheet" href="../../../species.css?v=2026-12-10a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Taxon", "@id": "https://hummingbirds.world/es/taxonomia/polyerata/#taxon", "name": "Polyerata", "taxonRank": "genus", "url": "https://hummingbirds.world/es/taxonomia/polyerata/", "inLanguage": "es", "alternateName": "amazilias", "parentTaxon": {"@type": "Taxon", "name": "Trochilini", "taxonRank": "tribe", "url": "https://hummingbirds.world/es/taxonomia/trochilini/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hummingbirds World", "item": "https://hummingbirds.world/es/"}, {"@type": "ListItem", "position": 2, "name": "Todas las especies", "item": "https://hummingbirds.world/es/especies/"}, {"@type": "ListItem", "position": 3, "name": "Trochilinae", "item": "https://hummingbirds.world/es/taxonomia/trochilinae/"}, {"@type": "ListItem", "position": 4, "name": "Trochilini", "item": "https://hummingbirds.world/es/taxonomia/trochilini/"}, {"@type": "ListItem", "position": 5, "name": "Polyerata", "item": "https://hummingbirds.world/es/taxonomia/polyerata/"}]}]}</script>
 </head>
 <body>
@@ -48,6 +48,21 @@
 <p>Un proyecto personal y sin fines comerciales de Lia Guttman. Las fuentes de datos y los créditos de las fotos completos están en «Acerca del sitio», en el explorador.</p>
 <p>Contacto: <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a></p>
 </footer>
+<script>
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button.share");
+  if (!b) return;
+  const url = b.dataset.url, label = b.textContent;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try { await navigator.share({ title: b.dataset.title, url }); } catch (e) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { window.prompt("", url); return; }
+  b.textContent = b.dataset.done;
+  setTimeout(() => { b.textContent = label; }, 2000);
+});
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f690c0c8331140bf9ef76125f66b0722"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
