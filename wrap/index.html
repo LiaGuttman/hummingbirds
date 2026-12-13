@@ -474,7 +474,7 @@ async function drawCard(kind){
 async function shareCard(kind){
   const c=await drawCard(kind);
   c.toBlob(async b=>{
-    const file=new File([b],`ebird-${S.year}-${kind}.png`,{type:"image/png"});
+    const file=new File([b],`ebird-${S.year}-${({humm:"hummingbirds",type:"birder-type",summary:"wrapped"})[kind]||kind}.png`,{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   });
