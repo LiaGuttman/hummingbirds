@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your eBird Year, Wrapped · Hummingbirds World</title>
+<meta name="description" content="Upload your eBird data and get a Spotify-Wrapped-style look back at your year: lifers, countries, checklists and more. Runs in your browser; nothing is uploaded.">
+<meta name="theme-color" content="#14102e">
+<link rel="canonical" href="https://hummingbirds.world/wrap/">
+<meta property="og:title" content="Your eBird Year, Wrapped">
+<meta property="og:description" content="Lifers, countries, checklists and more from your own eBird data. Nothing leaves your browser.">
+<meta property="og:image" content="https://hummingbirds.world/og.jpg">
+<meta property="og:url" content="https://hummingbirds.world/wrap/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#fff;--mute:rgba(255,255,255,.72);--acc:#ffd34e;--bg1:#14102e;--bg2:#3a1c71;
+ --font:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+html,body{height:100%}
+body{font-family:var(--font);color:var(--ink);background:#0b0920;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+
+/* ---------- upload screen ---------- */
+#upload{min-height:100dvh;background:radial-gradient(1200px 700px at 80% -10%,#7b2ff7aa,transparent 60%),radial-gradient(900px 600px at -10% 110%,#f107a355,transparent 60%),#0b0920;padding:28px 20px 60px}
+.wrapc{max-width:640px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.top a{color:var(--mute);text-decoration:none}.top a:hover{color:#fff}
+h1{font-size:clamp(44px,11vw,76px);line-height:.95;font-weight:900;letter-spacing:-.03em;margin:44px 0 16px}
+h1 span{background:linear-gradient(90deg,#ffd34e,#ff6a88 55%,#b983ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:18px;line-height:1.45;color:var(--mute);max-width:34em}
+.drop{display:block;margin:30px 0 10px;border:2px dashed rgba(255,255,255,.35);border-radius:22px;padding:34px 20px;text-align:center;background:rgba(255,255,255,.05);transition:.15s}
+.drop.over{border-color:var(--acc);background:rgba(255,211,78,.12)}
+.drop b{display:block;font-size:20px;margin-bottom:6px}
+.drop small{color:var(--mute);font-size:14px}
+.btn{display:inline-block;margin-top:16px;padding:13px 26px;border-radius:99px;background:var(--acc);color:#1a1230;font-weight:800;font-size:16px}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+#err{margin-top:14px;padding:12px 14px;border-radius:12px;background:#ff4d6d33;border:1px solid #ff4d6d;font-size:15px}
+.priv{margin:14px 2px 0;font-size:14px;color:var(--mute)}
+.priv::before{content:"🔒 "}
+.guide{margin-top:38px}
+.guide h2{font-size:22px;margin-bottom:14px}
+.guide ol{list-style:none;counter-reset:s}
+.guide li{counter-increment:s;position:relative;padding:0 0 18px 50px;font-size:16px;line-height:1.5;color:#e9e6ff}
+.guide li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7b2ff7,#f107a3);display:grid;place-items:center;font-weight:800}
+.guide li b{color:#fff}
+.guide code{background:rgba(255,255,255,.12);padding:1px 6px;border-radius:6px;font-size:.92em}
+.alt{margin-top:8px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);font-size:15px;line-height:1.5;color:#e9e6ff}
+.alt b{color:#fff}
+.foot{margin-top:40px;font-size:13px;color:var(--mute);line-height:1.5}
+
+/* ---------- story ---------- */
+#story{position:fixed;inset:0;display:grid;place-items:center;background:#05040f;z-index:5}
+.card{position:relative;width:100%;height:100%;max-width:460px;max-height:900px;overflow:hidden;background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:background .4s}
+@media(min-width:520px){.card{height:min(100dvh - 32px,900px);border-radius:26px;box-shadow:0 30px 80px #000a}}
+.bars{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:14px;right:14px;display:flex;gap:4px;z-index:4}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.bars i.on{background:#fff}
+.close{position:absolute;top:calc(env(safe-area-inset-top) + 26px);right:12px;z-index:4;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.25);font-size:18px}
+.tap{position:absolute;top:70px;bottom:0;z-index:2;width:34%}
+.tap.l{left:0}.tap.r{right:0;width:66%}
+.stage{position:absolute;inset:0;padding:78px 28px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px;z-index:3;pointer-events:none}
+.stage a,.stage button,.stage .chips,.stage .chips *{pointer-events:auto}
+.kick{font-size:17px;font-weight:600;color:var(--mute);line-height:1.3}
+.big{font-size:clamp(96px,32vw,150px);line-height:.9;font-weight:900;letter-spacing:-.05em;color:var(--acc)}
+.mid{font-size:clamp(34px,10vw,50px);line-height:1.02;font-weight:900;letter-spacing:-.03em}
+.mid em{font-style:normal;color:var(--acc)}
+.note{font-size:17px;line-height:1.4;color:#fff}
+.note b{color:var(--acc)}
+.small{font-size:14px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-size:14px;font-weight:600;line-height:1.2}
+.pill small{display:block;font-weight:500;opacity:.75;font-size:11px}
+.list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.list li{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;line-height:1.15}
+.list .n{font-size:22px;font-weight:900;color:var(--acc);min-width:1.1em}
+.list .v{margin-left:auto;font-weight:800;color:var(--acc);padding-left:8px;white-space:nowrap}
+.list small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px;width:0;animation:grow .9s .3s forwards cubic-bezier(.2,.8,.2,1)}
+.months{display:flex;align-items:flex-end;gap:6px;height:170px;margin-top:10px}
+.months div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mute);gap:5px}
+.months i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.3);height:0;animation:rise .8s .25s forwards cubic-bezier(.2,.8,.2,1)}
+.months .hi i{background:var(--acc)}
+.flags{font-size:34px;line-height:1.25;letter-spacing:.04em;word-break:break-word}
+.flag{display:inline-block;margin:2px 2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+.cell{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
+.cell b{display:block;font-size:34px;line-height:1;font-weight:900;color:var(--acc)}
+.cell span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips button{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.14);font-size:13px;font-weight:700}
+.chips button.on{background:var(--acc);color:#1a1230}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts .btn{margin-top:6px;padding:11px 18px;font-size:15px}
+.stage>*{animation:in .6s both}
+.stage>*:nth-child(2){animation-delay:.12s}.stage>*:nth-child(3){animation-delay:.24s}.stage>*:nth-child(4){animation-delay:.36s}.stage>*:nth-child(5){animation-delay:.48s}.stage>*:nth-child(6){animation-delay:.6s}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes grow{to{width:var(--w)}}@keyframes rise{to{height:var(--h)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+
+<section id="upload">
+ <div class="wrapc">
+  <div class="top"><a href="/">← Hummingbirds World</a><span>Unofficial · not affiliated with eBird</span></div>
+  <h1>Your eBird year, <span>wrapped.</span></h1>
+  <p class="sub">Drop in your eBird data and get a swipeable look back at your year: lifers, new countries, checklists, favourite spots and more.</p>
+
+  <label class="drop" id="drop" for="file">
+   <b>Drop your eBird file here</b>
+   <small>MyEBirdData.csv, the .zip eBird emails you, or your World Life List .csv</small><br>
+   <span class="btn">Choose file</span>
+   <input id="file" type="file" accept=".csv,.zip,text/csv,application/zip" hidden>
+  </label>
+  <div id="err" hidden></div>
+  <p class="priv">Your file is read inside your browser and never uploaded. Close the tab and it's gone.</p>
+
+  <div class="guide">
+   <h2>How to get your data from eBird</h2>
+   <ol>
+    <li>Sign in at <a href="https://ebird.org/downloadMyData" target="_blank" rel="noopener">ebird.org/downloadMyData</a>. It's also under <b>My eBird</b> → <b>Download My Data</b>.</li>
+    <li>Press <b>Submit</b>. eBird emails you a <code>.zip</code> with <code>MyEBirdData.csv</code> inside, usually within a few minutes.</li>
+    <li>Come back here and drop the <code>.zip</code> (or the unzipped <code>.csv</code>) above. That's all.</li>
+   </ol>
+   <div class="alt"><b>Can't find "Download My Data"?</b> Use the <b>World Life List</b> instead: open <b>My eBird → Life List → World</b> and use <b>Download (csv)</b>. It works here too, but it only has the <i>first</i> sighting of each species, so you'll get lifers and the countries they came from, and not checklist counts, hours or streaks.</div>
+  </div>
+  <p class="foot">Lifers are species whose first-ever sighting in your file is in the chosen year. Subspecies are folded into their species; spuhs, slashes and hybrids are ignored. Countries come from the state/province codes eBird writes in the file.</p>
+ </div>
+</section>
+
+<section id="story" hidden>
+ <div class="card" id="card">
+  <div class="bars" id="bars"></div>
+  <button class="close" id="close" aria-label="Close">✕</button>
+  <div class="stage" id="stage"></div>
+  <div class="tap l" id="tl"></div><div class="tap r" id="tr"></div>
+ </div>
+</section>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmtN=n=>Number(n).toLocaleString("en-US");
+const DEFAULT_YEAR=2026;
+
+/* ---------- reading files ---------- */
+function parseCSV(t){
+  if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);
+  const out=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"')q=true;
+    else if(c===","){row.push(f);f=""}
+    else if(c==="\n"){row.push(f);out.push(row);row=[];f=""}
+    else if(c!=="\r")f+=c;
+  }
+  if(f!==""||row.length){row.push(f);out.push(row)}
+  return out;
+}
+async function unzipCsv(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;
+  for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error("This zip file looks damaged.");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const found=[];
+  for(let k=0;k<n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));
+    found.push({name,method,csize,lho});p+=46+nl+xl+cl;
+  }
+  const csvs=found.filter(f=>/\.csv$/i.test(f.name)&&!/^__MACOSX/.test(f.name));
+  const ent=csvs.find(f=>/myebirddata\.csv$/i.test(f.name))||csvs[0];
+  if(!ent)throw new Error("There's no .csv file inside that zip.");
+  const lnl=dv.getUint16(ent.lho+26,true),lxl=dv.getUint16(ent.lho+28,true),start=ent.lho+30+lnl+lxl;
+  const raw=u8.subarray(start,start+ent.csize);
+  if(ent.method===0)return new TextDecoder().decode(raw);
+  if(ent.method!==8)throw new Error("Unsupported zip compression. Please unzip the file and drop the .csv instead.");
+  if(typeof DecompressionStream==="undefined")throw new Error("This browser can't open zip files. Please unzip it and drop the .csv instead.");
+  const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new TextDecoder().decode(await new Response(s).arrayBuffer());
+}
+
+/* ---------- turning rows into observations ---------- */
+function isoDate(s){
+  s=(s||"").trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m)return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+  const d=new Date(s+" 12:00");
+  return isNaN(d)?null:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function timeMin(s){
+  const m=(s||"").trim().match(/^(\d{1,2}):(\d{2})\s*([AP]M)?/i);if(!m)return null;
+  let h=+m[1];const ap=(m[3]||"").toUpperCase();if(ap==="PM"&&h<12)h+=12;if(ap==="AM"&&h===12)h=0;
+  return h*60+ +m[2];
+}
+function speciesKey(sci,common){
+  sci=(sci||"").trim();if(!sci)return null;
+  if(/ sp\.|\bsp\.$| x |hybrid|domestic|intergrade/i.test(sci+" "+(common||"")))return null;
+  const t=sci.split(/\s+/);if(t.length<2||/[\/\[\(]/.test(t[0]+t[1]))return null;
+  return t[0]+" "+t[1];
+}
+function loadRows(table){
+  const head=table[0].map(h=>h.trim().toLowerCase());
+  const ix=n=>head.indexOf(n);
+  const g={name:ix("common name"),sci:ix("scientific name"),date:ix("date"),cnt:ix("count"),
+    sid:ix("submission id"),sub:ix("subid"),sp:ix("state/province"),sp2:ix("s/p"),loc:ix("location"),time:ix("time"),dur:ix("duration (min)"),cat:ix("category"),cntable:ix("countable")};
+  if(g.name<0||g.sci<0||g.date<0)throw new Error("This doesn't look like an eBird export. I need the columns “Common Name”, “Scientific Name” and “Date”. Try MyEBirdData.csv or your World Life List .csv.");
+  const full=g.sid>=0&&g.time>=0;const spc=g.sp>=0?g.sp:g.sp2;const rows=[];
+  for(let i=1;i<table.length;i++){
+    const r=table[i];if(r.length<head.length-3)continue;
+    const date=isoDate(r[g.date]);if(!date)continue;
+    if(g.cat>=0&&r[g.cat]&&r[g.cat].trim().toLowerCase()!=="species")continue;
+    if(g.cntable>=0&&r[g.cntable]==="0")continue;
+    const key=speciesKey(r[g.sci],r[g.name]);if(!key)continue;
+    const cc=((r[spc]||"").split("-")[0]||"").toUpperCase();
+    const c=parseInt(r[g.cnt],10);
+    rows.push({sid:g.sid>=0?r[g.sid]:(g.sub>=0?r[g.sub]:i),key,name:r[g.name].replace(/\s*\(.*?\)\s*$/,""),date,time:g.time>=0?timeMin(r[g.time]):null,
+      loc:g.loc>=0?(r[g.loc]||"").trim():"",cc:/^[A-Z]{2}$/.test(cc)?cc:"",n:isNaN(c)?0:c,dur:g.dur>=0?parseFloat(r[g.dur]):NaN});
+  }
+  if(!rows.length)throw new Error("I couldn't find any bird sightings in that file.");
+  return {rows,full};
+}
+
+/* ---------- statistics ---------- */
+let HUMM=null; // {sci:Set, genus:Set}
+async function loadHumm(){
+  try{const d=await (await fetch("/species.json")).json();HUMM={sci:new Set(d.map(s=>s.sci)),genus:new Set(d.map(s=>s.genus))}}catch(e){HUMM=null}
+}
+const isHumm=k=>HUMM&&(HUMM.sci.has(k)||HUMM.genus.has(k.split(" ")[0]));
+const regionNames=(()=>{try{return new Intl.DisplayNames(["en"],{type:"region"})}catch(e){return null}})();
+const cname=cc=>{try{return regionNames?regionNames.of(cc):cc}catch(e){return cc}};
+const flag=cc=>String.fromCodePoint(...[...cc].map(c=>127397+c.charCodeAt(0)));
+const prettyDate=d=>{const[y,m,dd]=d.split("-");return `${MON[+m-1]} ${+dd}`};
+const dayNum=d=>{const[y,m,dd]=d.split("-").map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)};
+const tally=(arr,fn)=>{const m=new Map();for(const x of arr){const k=fn(x);if(k)m.set(k,(m.get(k)||0)+1)}return m};
+const topN=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(b[0])).slice(0,n);
+
+function compute(D,Y){
+  const S={year:Y,full:D.full};const rows=D.rows;
+  const first=new Map(),firstC=new Map();
+  for(const r of rows){
+    const k=r.date+" "+String(r.time??0).padStart(4,"0");
+    const f=first.get(r.key);if(!f||k<f.k)first.set(r.key,{k,r});
+    if(r.cc){const c=firstC.get(r.cc);if(!c||r.date<c)firstC.set(r.cc,r.date)}
+  }
+  const yr=String(Y),inY=rows.filter(r=>r.date.startsWith(yr));
+  S.lifers=[...first.values()].filter(f=>f.r.date.startsWith(yr)).sort((a,b)=>a.k<b.k?-1:1).map(f=>f.r);
+  S.lifersByMonth=Array(12).fill(0);for(const l of S.lifers)S.lifersByMonth[+l.date.slice(5,7)-1]++;
+  S.lifersCountries=topN(tally(S.lifers,l=>l.cc),99);
+  S.hummLifers=S.lifers.filter(l=>isHumm(l.key));
+  S.species=new Set(inY.map(r=>r.key)).size;
+  const yc=new Set(inY.map(r=>r.cc).filter(Boolean));
+  S.countries=[...yc].sort((a,b)=>cname(a).localeCompare(cname(b)));
+  S.newCountries=S.countries.filter(c=>firstC.get(c).startsWith(yr));
+  S.hummSpecies=new Set(inY.filter(r=>isHumm(r.key)).map(r=>r.key)).size;
+  S.hummAll=new Set(rows.filter(r=>isHumm(r.key)).map(r=>r.key)).size;
+  S.hummNames=[...new Map(S.hummLifers.map(l=>[l.key,l.name])).values()];
+  if(!D.full){S.type=birdType(S);return S;}
+  const sids=new Map();for(const r of inY)if(!sids.has(r.sid))sids.set(r.sid,r);
+  S.checklists=sids.size;
+  S.birds=inY.reduce((a,r)=>a+r.n,0);
+  const mins=[...sids.values()].map(r=>r.dur).filter(x=>x>0);S.hours=mins.reduce((a,b)=>a+b,0)/60;
+  S.byMonth=Array(12).fill(0);for(const r of sids.values())S.byMonth[+r.date.slice(5,7)-1]++;
+  const days=[...new Set(inY.map(r=>r.date))].sort();S.days=days.length;
+  let best=0,run=0,end=null,bestEnd=null;
+  days.forEach((d,i)=>{run=i&&dayNum(d)-dayNum(days[i-1])===1?run+1:1;if(run>best){best=run;bestEnd=d}});
+  S.streak=best;S.streakEnd=bestEnd;S.streakStart=best?days[days.indexOf(bestEnd)-best+1]:null;
+  const perDay=new Map();for(const r of inY){if(!perDay.has(r.date))perDay.set(r.date,new Set());perDay.get(r.date).add(r.key)}
+  S.bigDay=topN(new Map([...perDay].map(([d,s])=>[d,s.size])),1)[0]||null;
+  const sp=new Map();for(const r of inY){if(!sp.has(r.key))sp.set(r.key,{name:r.name,s:new Set()});sp.get(r.key).s.add(r.sid)}
+  S.topSpecies=[...sp.values()].map(v=>[v.name,v.s.size]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,5);
+  const lc=new Map();for(const r of sids.values())if(r.loc)lc.set(r.loc,(lc.get(r.loc)||0)+1);
+  S.topPlaces=topN(lc,3);
+  const times=[...sids.values()].filter(r=>r.time!=null).sort((a,b)=>a.time-b.time);
+  S.earliest=times[0]||null;
+  S.earlyShare=times.length?times.filter(r=>r.time<420).length/times.length:0;
+  S.type=birdType(S);
+  return S;
+}
+
+/* ---------- birder type (playful labels; thresholds are arbitrary) ---------- */
+function birdType(S){
+  const L=S.lifers.length,hn=S.full?S.hummSpecies:S.hummLifers.length,base=S.full?S.species:L;
+  const nc=S.full?S.countries.length:S.lifersCountries.length;
+  if(hn>=3&&hn/Math.max(1,base)>=.25)return{e:"🪶",n:"Hummingbird Whisperer",w:`${hn} of your ${S.full?"species":"lifers"} this year were hummingbirds.`};
+  if(nc>=4)return{e:"🌍",n:"Globetrotter",w:`${nc} countries ${S.full?"on your year list":"behind your lifers"}.`};
+  if(S.full){
+    if(S.streak>=7)return{e:"🔥",n:"Streak Machine",w:`${S.streak} days of birding in a row.`};
+    if(S.checklists>=10&&S.topPlaces[0]&&S.topPlaces[0][1]/S.checklists>=.4)return{e:"📍",n:"Local Legend",w:`${Math.round(S.topPlaces[0][1]/S.checklists*100)}% of your checklists came from ${S.topPlaces[0][0]}.`};
+    if(S.checklists>=10&&S.earlyShare>=.4)return{e:"🌅",n:"Early Bird",w:`${Math.round(S.earlyShare*100)}% of your checklists started before 7am.`};
+  }
+  if(L>=20)return{e:"🎯",n:"Lifer Hunter",w:`${L} new species on the list.`};
+  return{e:"🔭",n:S.full?"Steady Birder":"Lifer Collector",w:S.full?`${fmtN(S.checklists)} checklists, one at a time.`:`${L} ${plural(L,"lifer","lifers")} added.`};
+}
+
+/* ---------- slides ---------- */
+const P={
+  intro:["#14102e","#5b2a9e"],lifers:["#d4145a","#fbb03b"],list:["#0b6e4f","#0e1f3a"],countries:["#0b4f8a","#13b5b1"],
+  species:["#3d1a78","#c2185b"],time:["#1a2a6c","#b21f1f"],rhythm:["#0f2027","#2c7a7b"],streak:["#42275a","#734b6d"],
+  fav:["#7a1f5c","#f0603a"],place:["#134e4a","#3b82f6"],humm:["#065f46","#a21caf"],end:["#14102e","#7b2ff7"],type:["#1f1147","#d946a8"]
+};
+const plural=(n,a,b)=>n===1?a:b;
+function buildSlides(S){
+  const s=[],Y=S.year;
+  s.push({p:P.intro,h:`<div class="kick">Your eBird year</div><div class="big" style="font-size:clamp(90px,28vw,140px)">${Y}</div><div class="mid">Wrapped.</div>
+    <div class="note">${S.full?"Let's look at what you saw.":"Here's what your life list says about the year."}</div><div class="small">Tap to continue →</div>`});
+  if(S.full&&!S.checklists)return [s[0],{p:P.end,h:endHtml(S)}];
+  const L=S.lifers.length;
+  if(L===0&&!S.full&&S.countries.length===0)return [s[0],{p:P.end,h:endHtml(S)}];
+  s.push({share:"lifers",p:P.lifers,h:`<div class="kick">New species for your life list</div><div class="big" data-to="${L}">0</div>
+    <div class="mid">${plural(L,"lifer","lifers")} in ${Y}</div>
+    <div class="note">${L?`First one: <b>${esc(S.lifers[0].name)}</b> on ${prettyDate(S.lifers[0].date)}${S.lifers[0].loc?`, at ${esc(S.lifers[0].loc)}`:""}.`:`No new species this year, and that's allowed. Birds will keep showing up.`}</div>`});
+  if(L>1){
+    const show=S.lifers.slice(0,Math.min(L,40));
+    s.push({p:P.list,h:`<div class="kick">Your ${Y} lifers, in order</div>
+      <div class="pills" style="max-height:62vh;overflow:hidden">${show.map(l=>`<span class="pill">${esc(l.name)}<small>${prettyDate(l.date)}</small></span>`).join("")}</div>
+      ${L>show.length?`<div class="small">…and ${L-show.length} more</div>`:""}`});
+  }
+  const cs=S.countries,nc=S.newCountries;
+  if(S.full&&cs.length){
+    s.push({share:"countries",p:P.countries,h:`<div class="kick">You birded in</div><div class="big" data-to="${cs.length}">0</div><div class="mid">${plural(cs.length,"country","countries")}</div>
+      <div class="flags">${cs.map(c=>`<span class="flag" title="${esc(cname(c))}">${flag(c)}</span>`).join("")}</div>
+      <div class="note">${nc.length?`<b>${nc.length} ${plural(nc.length,"was","were")} brand new</b> for you: ${nc.map(c=>esc(cname(c))).join(", ")}.`:`No new countries this year. Next year, maybe?`}</div>`});
+  }else if(!S.full&&S.lifersCountries.length){
+    const lc=S.lifersCountries;
+    s.push({share:"countries",p:P.countries,h:`<div class="kick">Your lifers came from</div><div class="big" data-to="${lc.length}">0</div><div class="mid">${plural(lc.length,"country","countries")}</div>
+      <ul class="list">${lc.slice(0,5).map(([c,n])=>`<li><span>${flag(c)}</span><span>${esc(cname(c))}</span><span class="v">${n}</span></li>`).join("")}</ul>
+      ${nc.length?`<div class="note"><b>${nc.length}</b> of them ${plural(nc.length,"is","are")} a country you hadn't logged before ${Y}.</div>`:""}`});
+  }
+  if(S.full){
+    s.push({p:P.species,h:`<div class="kick">You saw</div><div class="big" data-to="${S.species}">0</div><div class="mid">${plural(S.species,"species","species")} in ${Y}</div>
+      <div class="note">${S.birds?`You counted <b>${fmtN(S.birds)}</b> individual birds across <b>${fmtN(S.days)}</b> ${plural(S.days,"day","days")} in the field.`:`Across <b>${fmtN(S.days)}</b> ${plural(S.days,"day","days")} in the field.`}</div>`});
+    s.push({p:P.time,h:`<div class="kick">You submitted</div><div class="big" data-to="${S.checklists}">0</div><div class="mid">${plural(S.checklists,"checklist","checklists")}</div>
+      ${S.hours>=1?`<div class="note">With durations logged, that's about <b>${fmtN(Math.round(S.hours))} hours</b> of birding${S.hours>=48?` (${(S.hours/24).toFixed(1)} full days)`:""}.</div>`:""}
+      ${S.earliest&&S.earliest.time<420?`<div class="small">Earliest start: ${String(Math.floor(S.earliest.time/60)).padStart(2,"0")}:${String(S.earliest.time%60).padStart(2,"0")} on ${prettyDate(S.earliest.date)}. Dedication.</div>`:""}`});
+    const mx=Math.max(...S.byMonth),bi=S.byMonth.indexOf(mx);
+    s.push({p:P.rhythm,h:`<div class="kick">Your busiest month</div><div class="mid"><em>${MONL[bi]}</em></div>
+      <div class="note"><b>${fmtN(mx)}</b> ${plural(mx,"checklist","checklists")}.</div>
+      <div class="months">${S.byMonth.map((v,i)=>`<div class="${i===bi?"hi":""}"><i style="--h:${Math.max(3,Math.round(v/mx*100))}%"></i>${MON[i][0]}</div>`).join("")}</div>`});
+    if(S.streak>1||S.bigDay){
+      s.push({share:S.streak>1?"streak":"",p:P.streak,h:`${S.streak>1?`<div class="kick">Longest streak</div><div class="big" data-to="${S.streak}">0</div><div class="mid">days in a row</div><div class="note">${prettyDate(S.streakStart)} to ${prettyDate(S.streakEnd)}.</div>`:""}
+        ${S.bigDay?`<div class="note" style="margin-top:10px">Biggest day: <b>${S.bigDay[1]} species</b> on ${prettyDate(S.bigDay[0])}.</div>`:""}`});
+    }
+    if(S.topSpecies.length){
+      const m=S.topSpecies[0][1];
+      s.push({p:P.fav,h:`<div class="kick">The birds you kept running into</div><div class="mid"><em>${esc(S.topSpecies[0][0])}</em></div>
+        <ul class="list">${S.topSpecies.map(([n,c],i)=>`<li><span class="n">${i+1}</span><span style="flex:1">${esc(n)}<span class="bar"><i style="--w:${Math.round(c/m*100)}%"></i></span></span><span class="v">${c}</span></li>`).join("")}</ul>
+        <div class="small">Number of checklists each species appeared on.</div>`});
+    }
+    if(S.topPlaces.length){
+      s.push({p:P.place,h:`<div class="kick">Your happy place</div><div class="mid"><em>${esc(S.topPlaces[0][0])}</em></div>
+        <div class="note"><b>${S.topPlaces[0][1]}</b> ${plural(S.topPlaces[0][1],"checklist","checklists")} here.</div>
+        ${S.topPlaces.length>1?`<ul class="list">${S.topPlaces.slice(1).map(([n,c])=>`<li><span style="flex:1">${esc(n)}</span><span class="v">${c}</span></li>`).join("")}</ul>`:""}`});
+    }
+  }else if(L>1){
+    const mx=Math.max(...S.lifersByMonth),bi=S.lifersByMonth.indexOf(mx);
+    s.push({p:P.rhythm,h:`<div class="kick">Your best lifer month</div><div class="mid"><em>${MONL[bi]}</em></div><div class="note"><b>${mx}</b> new ${plural(mx,"species","species")}.</div>
+      <div class="months">${S.lifersByMonth.map((v,i)=>`<div class="${i===bi?"hi":""}"><i style="--h:${Math.max(3,Math.round(v/mx*100))}%"></i>${MON[i][0]}</div>`).join("")}</div>`});
+  }
+  const hn=S.full?S.hummSpecies:S.hummLifers.length;
+  if(hn>0){
+    s.push({share:"humm",p:P.humm,h:`<div class="kick">And the best birds of all</div><div class="big" data-to="${hn}">0</div>
+      <div class="mid">hummingbird ${plural(hn,"species","species")}${S.full?"":" lifers"}</div>
+      <div class="note">${S.hummLifers.length?`New for you: <b>${esc(S.hummNames.slice(0,5).join(", "))}</b>${S.hummNames.length>5?` and ${S.hummNames.length-5} more`:""}.`:`${S.hummAll?`${S.hummAll} on your all-time list.`:""}`}</div>
+      <div class="small"><a href="/species/">Meet all 363 on Hummingbirds World →</a></div>`});
+  }
+  s.push({share:"type",p:P.type,h:`<div class="kick">Your ${Y} birder type</div><div class="big" style="font-size:110px;letter-spacing:0">${S.type.e}</div><div class="mid"><em>${esc(S.type.n)}</em></div><div class="note">${esc(S.type.w)}</div>`});
+  s.push({share:"summary",p:P.end,h:endHtml(S)});
+  return s;
+}
+function endHtml(S){
+  const years=[...D.years].sort((a,b)=>b-a);
+  return `<div class="kick">${S.year} in birds</div>
+  <div class="grid">
+   <div class="cell"><b>${fmtN(S.lifers.length)}</b><span>${plural(S.lifers.length,"lifer","lifers")}</span></div>
+   <div class="cell"><b>${S.full?fmtN(S.countries.length):fmtN(S.lifersCountries.length)}</b><span>${S.full?plural(S.countries.length,"country","countries"):"lifer countries"}</span></div>
+   ${S.full?`<div class="cell"><b>${fmtN(S.species)}</b><span>species</span></div><div class="cell"><b>${fmtN(S.checklists)}</b><span>checklists</span></div>`:""}
+  </div>
+  ${S.full&&S.topSpecies&&S.topSpecies[0]?`<div class="note">Most seen: <b>${esc(S.topSpecies[0][0])}</b></div>`:""}
+  <div class="acts"><button class="btn" data-share="summary">Save as image</button><button class="btn ghost" data-act="again">Another file</button></div>
+  ${years.length>1?`<div class="small" style="margin-top:6px">Year</div><div class="chips">${years.map(y=>`<button data-year="${y}" class="${y===S.year?"on":""}">${y}</button>`).join("")}</div>`:""}
+  <div class="small" style="margin-top:6px">Made with <a href="/">Hummingbirds World</a> · eBird is a project of the Cornell Lab of Ornithology</div>`;
+}
+
+/* ---------- player ---------- */
+let D=null,S=null,slides=[],idx=0;
+function show(i){
+  idx=Math.max(0,Math.min(slides.length-1,i));
+  const sl=slides[idx];
+  $("#card").style.setProperty("--bg1",sl.p[0]);$("#card").style.setProperty("--bg2",sl.p[1]);
+  $("#card").style.background=`linear-gradient(160deg,${sl.p[0]},${sl.p[1]})`;
+  $("#bars").innerHTML=slides.map((_,j)=>`<i class="${j<=idx?"on":""}"></i>`).join("");
+  const st=$("#stage");st.innerHTML=sl.h+(sl.share&&sl.share!=="summary"?`<div class="acts"><button class="btn ghost" data-share="${sl.share}">Share this ↗</button></div>`:"");
+  st.querySelectorAll("[data-to]").forEach(el=>{
+    const to=+el.dataset.to,t0=performance.now(),dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100;
+    (function f(t){const k=Math.min(1,(t-t0)/dur);el.textContent=fmtN(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)})(t0);
+  });
+}
+function start(year){
+  S=compute(D,year);slides=buildSlides(S);
+  $("#upload").hidden=true;$("#story").hidden=false;show(0);
+}
+const next=()=>idx<slides.length-1&&show(idx+1),prev=()=>show(idx-1);
+$("#tr").onclick=next;$("#tl").onclick=prev;
+$("#close").onclick=()=>{$("#story").hidden=true;$("#upload").hidden=false};
+addEventListener("keydown",e=>{if($("#story").hidden)return;
+  if(e.key==="ArrowRight"||e.key===" ")next();else if(e.key==="ArrowLeft")prev();else if(e.key==="Escape")$("#close").click()});
+let tx=null;
+$("#card").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+$("#card").addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60){d<0?next():prev()}});
+$("#stage").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.year)start(+b.dataset.year);
+  else if(b.dataset.act==="again"){D=null;$("#story").hidden=true;$("#upload").hidden=false;$("#file").value=""}
+  else if(b.dataset.share)shareCard(b.dataset.share);
+});
+
+/* ---------- share images (1080x1920, story size) ---------- */
+const FONT='"Avenir Next","Segoe UI",system-ui,Helvetica,Arial,sans-serif';
+function spec(kind){
+  const Y=S.year,L=S.lifers.length;
+  if(kind==="lifers")return{p:P.lifers,kick:"New species for my life list",big:L,title:`${plural(L,"lifer","lifers")} in ${Y}`,
+    lines:L?[`First: ${S.lifers[0].name}, ${prettyDate(S.lifers[0].date)}`]:[],pills:S.lifers.slice(0,14).map(l=>l.name),more:L-14};
+  if(kind==="countries"){const c=S.full?S.countries:S.lifersCountries.map(x=>x[0]);
+    return{p:P.countries,kick:S.full?"I birded in":"My lifers came from",big:c.length,title:plural(c.length,"country","countries"),
+    lines:[c.slice(0,12).map(flag).join(" ")],pills:c.slice(0,12).map(cname),more:c.length-12,
+    extra:S.newCountries.length?`${S.newCountries.length} brand new for me`:""}}
+  if(kind==="streak")return{p:P.streak,kick:"My longest streak",big:S.streak,title:"days of birding in a row",lines:[`${prettyDate(S.streakStart)} to ${prettyDate(S.streakEnd)}`]};
+  if(kind==="humm"){const hn=S.full?S.hummSpecies:S.hummLifers.length;
+    return{p:P.humm,kick:"And the best birds of all",big:hn,title:`hummingbird ${S.full?"species":plural(hn,"lifer","lifers")}`,pills:S.hummNames.slice(0,10),more:S.hummNames.length-10}}
+  if(kind==="type")return{p:P.type,kick:`My ${Y} birder type`,emoji:S.type.e,title:S.type.n,lines:[S.type.w]};
+  const cells=[[L,plural(L,"lifer","lifers")],[S.full?S.countries.length:S.lifersCountries.length,S.full?plural(S.countries.length,"country","countries"):"lifer countries"]];
+  if(S.full)cells.push([S.species,"species"],[S.checklists,"checklists"]);
+  return{p:P.end,kick:`My ${Y} in birds`,title:`${S.type.e} ${S.type.n}`,cells,
+    lines:[S.full&&S.topSpecies[0]?`Most seen: ${S.topSpecies[0][0]}`:"",(S.full?S.hummSpecies:S.hummLifers.length)>0?`🪶 ${S.full?S.hummSpecies:S.hummLifers.length} hummingbird ${S.full?"species":"lifers"}`:""].filter(Boolean)};
+}
+function wrapText(x,t,maxW,lh,y,left){const words=t.split(" ");let line="";for(const w of words){const test=line?line+" "+w:w;
+  if(x.measureText(test).width>maxW&&line){x.fillText(line,left,y);y+=lh;line=w}else line=test}x.fillText(line,left,y);return y+lh}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+async function drawCard(kind){
+  const W=1080,H=1920,m=90,sp=spec(kind),c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  let g=x.createLinearGradient(0,0,W*.45,H);g.addColorStop(0,sp.p[0]);g.addColorStop(1,sp.p[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(const [cx,cy,r,a] of [[960,260,560,.10],[60,1500,620,.08],[700,1100,380,.05]]){g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H)}
+  const logo=await loadImg("/logo-light.svg");if(logo)x.drawImage(logo,m,95,70,104);
+  x.fillStyle="#fff";x.textBaseline="alphabetic";x.font=`800 44px ${FONT}`;x.fillText("eBird Wrapped",m+98,160);
+  x.fillStyle="rgba(255,255,255,.7)";x.font=`500 34px ${FONT}`;x.fillText("by Hummingbirds World",m+98,205);
+  let y=560;x.fillStyle="rgba(255,255,255,.85)";x.font=`600 56px ${FONT}`;x.fillText(sp.kick,m,y);y+=40;
+  if(sp.big!=null){x.fillStyle="#ffd34e";x.font=`900 400px ${FONT}`;y+=330;x.fillText(fmtN(sp.big),m-12,y);y+=40}
+  if(sp.emoji){x.font=`260px ${FONT}`;x.fillStyle="#fff";y+=260;x.fillText(sp.emoji,m,y);y+=60}
+  x.fillStyle="#fff";x.font=`900 104px ${FONT}`;y+=sp.big!=null||sp.emoji?60:90;y=wrapText(x,sp.title,W-2*m,112,y,m);
+  if(sp.cells){y+=10;sp.cells.forEach((cl,i)=>{const cx=m+(i%2)*450,cy=y+Math.floor(i/2)*240;
+    x.fillStyle="rgba(255,255,255,.15)";x.beginPath();x.roundRect(cx,cy,420,210,32);x.fill();
+    x.fillStyle="#ffd34e";x.font=`900 108px ${FONT}`;x.fillText(fmtN(cl[0]),cx+34,cy+120);x.fillStyle="#fff";x.font=`600 38px ${FONT}`;x.fillText(cl[1],cx+34,cy+174)});
+    y+=Math.ceil(sp.cells.length/2)*240+30}
+  x.font=`500 52px ${FONT}`;x.fillStyle="#fff";
+  for(const l of sp.lines||[]){y+=10;y=wrapText(x,l,W-2*m,66,y,m)}
+  if(sp.extra){x.fillStyle="#ffd34e";x.font=`700 50px ${FONT}`;y+=6;x.fillText(sp.extra,m,y);y+=70}
+  if(sp.pills&&sp.pills.length){y+=30;let px=m;x.font=`600 40px ${FONT}`;const all=[...sp.pills];if(sp.more>0)all.push(`+${sp.more} more`);
+    for(const t of all){const w=x.measureText(t).width+48;if(px+w>W-m){px=m;y+=84}if(y>1640)break;
+      x.fillStyle="rgba(255,255,255,.18)";x.beginPath();x.roundRect(px,y-52,w,70,35);x.fill();x.fillStyle="#fff";x.fillText(t,px+24,y);px+=w+14}}
+  const u="hummingbirds.world/wrap";x.font=`800 50px ${FONT}`;const uw=x.measureText(u).width+80;
+  x.fillStyle="#ffd34e";x.beginPath();x.roundRect((W-uw)/2,1730,uw,96,48);x.fill();x.fillStyle="#1a1230";x.textAlign="center";x.fillText(u,W/2,1795);
+  x.fillStyle="rgba(255,255,255,.65)";x.font=`500 30px ${FONT}`;x.fillText("Get yours from your eBird data",W/2,1868);x.textAlign="left";
+  return c;
+}
+async function shareCard(kind){
+  const c=await drawCard(kind);
+  c.toBlob(async b=>{
+    const file=new File([b],`ebird-${S.year}-${({humm:"hummingbirds",type:"birder-type",summary:"wrapped"})[kind]||kind}.png`,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  });
+}
+
+/* ---------- upload ---------- */
+function fail(m){const e=$("#err");e.textContent=m;e.hidden=false}
+async function handle(file){
+  $("#err").hidden=true;if(!file)return;
+  try{
+    const buf=await file.arrayBuffer();let text;
+    if(new Uint8Array(buf,0,2).join()==="80,75")text=await unzipCsv(buf);else text=new TextDecoder().decode(buf);
+    const table=parseCSV(text);if(table.length<2)throw new Error("That file looks empty.");
+    const r=loadRows(table);await loadHumm();
+    const years=new Set(r.rows.map(x=>+x.date.slice(0,4)));
+    D={...r,years};
+    start(years.has(DEFAULT_YEAR)?DEFAULT_YEAR:Math.max(...years));
+  }catch(e){fail(e.message||String(e))}
+}
+$("#file").onchange=e=>handle(e.target.files[0]);
+const dz=$("#drop");
+["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("over")}));
+["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("over")}));
+dz.addEventListener("drop",e=>handle(e.dataTransfer.files[0]));
+</script>
+</body>
+</html>
