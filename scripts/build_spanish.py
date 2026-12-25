@@ -16,7 +16,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent  # the website repo (this folder's parent)
 SITE = "https://hummingbirds.world"
-CREDITS_EN_HASH = "777d11e4b22319a5"
+CREDITS_EN_HASH = "323fa8e5f42edc01"
 
 DESC = ("Las 363 especies de colibríes en un explorador: árbol familiar, mapa, tamaños y Lista Roja. "
         "Explora cada especie por país, con fotos.")
@@ -121,6 +121,7 @@ CREDITS_ES = """<dialog class="credits" id="credits" aria-labelledby="credits-ti
 
   <h3>Hecho por</h3>
   <p>Lia Guttman (<a href="https://ebird.org/profile/Mjc2NTcyMA" target="_blank" rel="noopener">perfil en eBird</a>). Las fotos con crédito a Lia Guttman son suyas y se comparten con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>: puedes usarlas, citando a la autora.</p>
+  <p>Su otro proyecto: <a href="https://spoonbill.liaguttman.com" target="_blank" rel="noopener">Spoonbill</a>, fotografiando Espátulas Rosadas.</p>
 
   <h3>Contacto</h3>
   <p>¿Encontraste un error o tienes una foto de una especie que te gustaría ver aquí? Escríbele a Lia a <a href="mailto:lia@hummingbirds.world">lia@hummingbirds.world</a>. Si mandas una foto, indica cómo quieres aparecer en el crédito: se muestra con tu nombre y conservas todos los derechos. Al enviarla, aceptas que se publique en este sitio. Manda solo fotos tomadas por ti y, si puedes, en tamaño completo.</p>

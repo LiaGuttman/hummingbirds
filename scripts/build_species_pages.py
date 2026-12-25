@@ -402,6 +402,8 @@ def foot(L, root):
 <p><a href="{root}{L.t('', 'es/')}">Hummingbirds World</a> · <a href="{root}{L.dir}/">{L.t(f'All {len(species)} species', f'Las {len(species)} especies')}</a> · <a href="{root}{L.cdir}/">{L.t('By country', 'Por país')}</a> · <a href="{root}{L.cdir}/#ranking">{L.t('Which country has the most?', '¿Qué país tiene más?')}</a></p>
 <p>{L.t('A personal, non-commercial project by Lia Guttman. Full data sources and photo credits are listed under About &amp; credits in the explorer.',
         'Un proyecto personal y sin fines comerciales de Lia Guttman. Las fuentes de datos y los créditos de las fotos completos están en «Acerca del sitio», en el explorador.')}</p>
+<p>{L.t('Her other project: <a href="https://spoonbill.liaguttman.com">Spoonbill</a>, photographing Roseate Spoonbills.',
+        'Su otro proyecto: <a href="https://spoonbill.liaguttman.com">Spoonbill</a>, fotografiando Espátulas Rosadas.')}</p>
 <p>{L.t('Contact', 'Contacto')}: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 </footer>
 {SHARE_JS}
