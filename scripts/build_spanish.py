@@ -16,7 +16,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent  # the website repo (this folder's parent)
 SITE = "https://hummingbirds.world"
-CREDITS_EN_HASH = "da4a0eb237c3178c"
+CREDITS_EN_HASH = "777d11e4b22319a5"
 
 DESC = ("Las 363 especies de colibríes en un explorador: árbol familiar, mapa, tamaños y Lista Roja. "
         "Explora cada especie por país, con fotos.")
@@ -139,7 +139,7 @@ CREDITS_ES = """<dialog class="credits" id="credits" aria-labelledby="credits-ti
     <dt>Estado de conservación y tendencia</dt>
     <dd><a href="https://datazone.birdlife.org/">BirdLife International</a> (la autoridad de la Lista Roja de la UICN para las aves), y la <a href="https://www.iucnredlist.org/">Lista Roja de Especies Amenazadas de la UICN</a> a través de GBIF cuando una especie no coincide uno a uno con una especie de BirdLife. Las categorías usan los nombres oficiales en español de la UICN.</dd>
     <dt>Fotos</dt>
-    <dd>De <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> y, cuando Commons no tiene ninguna, fotos con licencia abierta de <a href="https://www.inaturalist.org/">iNaturalist</a>. Algunas especies sin foto libre muestran una foto insertada de la <a href="https://www.macaulaylibrary.org/">Macaulay Library</a>, con el crédito dentro de la foto. El autor, la licencia y el original de cada foto están enlazados en la ficha de su especie. Las fotos se muestran reducidas, nunca recortadas.</dd>
+    <dd>De <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> y, cuando Commons no tiene ninguna, fotos con licencia abierta de <a href="https://www.inaturalist.org/">iNaturalist</a>. Algunas especies sin foto libre muestran una foto insertada de la <a href="https://www.macaulaylibrary.org/">Macaulay Library</a>, con el crédito dentro de la foto. El autor, la licencia y el original de cada foto están enlazados en la ficha de su especie. Estas fotos se muestran reducidas, nunca recortadas.</dd>
     <dt>Mapa</dt>
     <dd><a href="https://www.naturalearthdata.com/">Natural Earth</a> (dominio público), a través del paquete <a href="https://github.com/topojson/world-atlas">world-atlas</a>.</dd>
   </dl>
