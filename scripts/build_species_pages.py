@@ -257,6 +257,30 @@ def relatives(s):
     return sorted(rel, key=lambda x: abs(x["seq"] - s["seq"]))[:10]
 
 
+def heaviest():
+    """The heaviest species in the data (AVONET weights) and the ones that come next, or None if two share the top."""
+    weights = sorted({x["mass"] for x in species if x["mass"]}, reverse=True)
+    top = [x for x in species if x["mass"] == weights[0]]
+    if len(top) != 1:
+        return None
+    return top[0], [x for x in species if x["mass"] == weights[1]]
+
+
+HEAVIEST = heaviest()
+is_heaviest = lambda s: bool(HEAVIEST) and s is HEAVIEST[0]
+
+
+def heaviest_line(L, t=lambda x: x):
+    """'It is the heaviest of the 363 species ...; the next heaviest, the Crimson Topaz and the Fiery Topaz, weigh 12.1 g.'"""
+    top, nxt = HEAVIEST
+    names_ = t(L.and_list(L.the(x) for x in nxt))
+    verb = L.t("weighs" if len(nxt) == 1 else "weigh", "pesa" if len(nxt) == 1 else "pesan")
+    return L.t(f"It is the heaviest of the {len(species)} hummingbird species, by the AVONET weights this site uses; "
+               f"the next heaviest, {names_}, {verb} {nxt[0]['mass']} g.",
+               f"Es el más pesado de las {len(species)} especies de colibríes, según los pesos de AVONET que usa este sitio; "
+               f"{'el que le sigue' if len(nxt) == 1 else 'los que le siguen'}, {names_}, {verb} {nxt[0]['mass']} g.")
+
+
 def summary(s, L, plain=False):
     """A short factual paragraph, built only from the fields shown on the card."""
     i = (lambda t: t) if plain else (lambda t: f"<i>{e(t)}</i>")
@@ -270,6 +294,8 @@ def summary(s, L, plain=False):
     if s["mass"]:
         parts.append(L.t(f"It weighs about {s['mass']} g" + (f" and its bill is {s['bill']} mm long." if s["bill"] else "."),
                          f"Pesa alrededor de {s['mass']} g" + (f" y su pico mide {s['bill']} mm." if s["bill"] else ".")))
+        if is_heaviest(s):
+            parts.append(heaviest_line(L, t))
     if s["endemic"]:
         parts.append(L.t(f"It is endemic to {t(L.place(s['endemic']))}: it is found nowhere else.",
                          f"Es una especie endémica de {t(L.place(s['endemic']))}: no vive en ningún otro lugar."))
@@ -313,7 +339,8 @@ def fit(*options, limit):
 def species_title(s, L):
     """Up to 60 characters: the name and scientific name (people search both), plus what the page offers when there is room."""
     nm = f"{L.name(s)} ({s['sci']})"
-    return fit(nm + L.t(" – Range & Facts", " – distribución y datos"), nm, limit=60)
+    size = [nm + L.t(" – Size, Range & Facts", " – tamaño y distribución")] if is_heaviest(s) else []
+    return fit(*size, nm + L.t(" – Range & Facts", " – distribución y datos"), nm, limit=60)
 
 
 def species_description(s, L):
@@ -322,6 +349,9 @@ def species_description(s, L):
     size = ""
     if s["mass"]:
         size = L.t(f": about {s['mass']} g", f": unos {s['mass']} g") + (L.t(f", bill {s['bill']} mm", f", pico de {s['bill']} mm") if s["bill"] else "")
+        if is_heaviest(s):
+            size = L.t(f": the heaviest of the {len(species)} hummingbird species, about {s['mass']} g",
+                       f": el más pesado de las {len(species)} especies de colibríes, unos {s['mass']} g")
     lives = [L.place(d["c"]) for d in sorted(s["dist"], key=lambda d: -(d["n"] or 0)) if not FAINT.search(d["st"])]
     if s["endemic"]:
         where = [L.t(f"Found only in {L.place(s['endemic'])}.", f"Solo vive en {L.place(s['endemic'])}.")]
